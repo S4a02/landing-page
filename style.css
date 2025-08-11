@@ -1,0 +1,180 @@
+/* General Styles */
+body {
+    font-family: Arial, sans-serif;
+    margin: 0;
+    background-color: #faf6fb;
+    color: #333;
+}
+
+h1, h2, h3 {
+    margin: 0;
+}
+
+/* Hero Banner */
+/* Hero: ad-style background with sale badge */
+.hero{
+  position: relative;
+  min-height: 600px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 40px 20px;
+  /* representative sale image from Unsplash — replace URL as needed */
+  background: linear-gradient(rgba(111, 94, 147, 0.7), rgba(111, 94, 147, 0.7)),
+              url('https://media.istockphoto.com/id/1454232824/photo/concept-sale-discount-shopping-trolley.jpg?s=612x612&w=0&k=20&c=_PUUY6MGCmiITURhmg6Y2FXSpBk4xGJRw91eRLwEfK0=') center/cover no-repeat;
+  color: #fff;
+  overflow: hidden;
+}
+
+/* optional subtle overlay (if you prefer a softer tint) */
+.hero-overlay{
+  position:absolute; inset:0;
+  background: linear-gradient(180deg, rgba(99,46,204,0.28), rgba(75,31,155,0.2));
+  pointer-events:none;
+}
+
+/* center content in hero */
+.hero-content{
+  position:relative;
+  z-index:2;
+  text-align:center;
+  max-width:980px;
+  padding: 28px;
+  border-radius: 14px;
+}
+
+/* SALE badge (big, ad-like) */
+.sale-badge{
+  display:inline-block;
+  font-weight:900;
+  letter-spacing:0.08em;
+  background: linear-gradient(90deg,#ff6b8a,#ff9bb3);
+  color:white;
+  padding: 10px 20px;
+  border-radius: 999px;
+  box-shadow: 0 8px 28px rgba(255,107,138,0.18);
+  margin-bottom: 18px;
+/* Animation */
+  opacity: 0;
+  transform: scale(0.8);
+  animation: appearScale 1s ease forwards;
+  animation-delay: 0.3s;
+}
+@keyframes appearScale {
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+/* hero text */
+.hero-text h1{
+  font-size: clamp(1.8rem, 3.8vw, 3.2rem);
+  line-height:1.05;
+  margin: 6px 0 12px;
+  color: #fff;
+}
+.hero-text h1 span { color:#ffe9f0; opacity:0.95; }
+.hero-text p{
+  color: rgba(255,255,255,0.92);
+  max-width:760px;
+  margin: 0 auto 18px;
+  font-size: 1.05rem;
+}
+
+/* CTAs */
+.hero-ctas{ display:flex; gap:12px; justify-content:center; flex-wrap:wrap; }
+.btn.primary{
+  background: linear-gradient(90deg,#7c3aed,#5b21b6);
+  color:#fff;
+  padding:12px 18px;
+  border-radius:12px;
+  font-weight:700;
+  box-shadow: 0 14px 36px rgba(91,33,182,0.18);
+  text-decoration:none;
+}
+.btn.ghost{
+  background: transparent;
+  border: 1px solid rgba(255,255,255,0.18);
+  color: #fff;
+  padding:12px 18px;
+  border-radius:12px;
+  text-decoration:none;
+}
+
+/* small responsive tweaks */
+@media (max-width:780px){
+  .hero{ min-height:450px; padding:28px 12px; }
+  .sale-badge{ padding:8px 14px; font-size:0.92rem; }
+  .hero-text p{ font-size:0.98rem; }
+}
+
+
+/* Section Title */
+.section-title {
+    text-align: center;
+    font-size: 2rem;
+    margin: 40px 0 20px;
+    color: #5f27cd;
+}
+
+/* Pinterest Grid */
+.product-grid {
+    columns: 3 250px;
+    column-gap: 15px;
+    padding: 0 20px;
+}
+
+.product-card {
+  position: relative;
+  background: white;
+  margin-bottom: 10px;
+  border-radius: 5px;
+  overflow: hidden;
+  break-inside: avoid;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+  cursor: pointer;
+}
+
+.img-wrapper {
+  position: relative;
+  overflow: hidden;
+}
+
+.img-wrapper img {
+  display: block;
+  width: 100%;
+  transition: transform 0.3s ease;
+}
+
+.cross-icon {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  color: #ff4d6d;
+  font-size: 2rem;
+  font-weight: bold;
+  opacity: 0;
+  transform: scale(0.5);
+  transition: opacity 0.3s ease, transform 0.3s ease;
+  pointer-events: none;
+}
+
+.product-card:hover .cross-icon {
+  opacity: 1;
+  transform: scale(1) rotate(45deg);
+}
+
+.product-card:hover img {
+  transform: scale(1.05);
+}
+
+
+/* Footer */
+footer {
+    background-color: #554574;
+    color: white;
+    text-align: center;
+    padding: 15px 0;
+    margin-top: 40px;
+}
